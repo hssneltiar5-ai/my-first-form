@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>My Form</title>
+</head>
+<body>
+
+  <h2>تسجيل Task</h2>
+
+  <label>اسمك</label>
+  <input type="text" id="name" placeholder="Ahmed Mohamed">
+
+  <br><br>
+
+  <label>الشيفت</label>
+  <select id="shift">
+    <option value="">-- اختار --</option>
+    <option value="Morning">Morning</option>
+    <option value="Night">Night</option>
+    <option value="Over Night">Over Night</option>
+  </select>
+
+  <br><br>
+
+  <button onclick="submitForm()">إرسال</button>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw8r_7UC88YTziJ5bhvtGdnfkuRSvI88lp_MQ7H6B9CVxead1il8WcbeC2AVIPNg3Tp/exec';
+
+    function submitForm() {
+      const name = document.getElementById('name').value;
+      const shift = document.getElementById('shift').value;
+
+      if (!name || !shift) {
+        alert('من فضلك املأ كل الحقول!');
+        return;
+      }
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ name, shift })
+      })
+      .then(() => {
+        alert('تم الإرسال وتحفظ في الشيت!');
+      })
+      .catch(() => {
+        alert('في مشكلة — حاول تاني!');
+      });
+    }
+  </script>
+
+</body>
+</html>
