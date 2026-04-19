@@ -2,50 +2,281 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>My Form</title>
+  <title>Task Form</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0f1117;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: #1a1d27;
+      border: 1px solid #2a2d3a;
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 16px;
+      background: #0f1117;
+      border: 1px solid #2a2d3a;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: #6366f1;
+    }
+
+    input::placeholder {
+      color: #4b5563;
+    }
+
+    select option {
+      background: #1a1d27;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #2a2d3a;
+      margin: 24px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #6366f1;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+
+    button:hover {
+      background: #4f46e5;
+    }
+
+    .success {
+      background: #052e16;
+      border: 1px solid #16a34a;
+      color: #4ade80;
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 16px;
+      display: none;
+    }
+
+    .error {
+      background: #2d0a0a;
+      border: 1px solid #dc2626;
+      color: #f87171;
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 16px;
+      display: none;
+    }
+  </style>
 </head>
 <body>
 
-  <h2>تسجيل Task</h2>
+  <div class="card">
+    <div class="header">
+      <h1>تسجيل Task</h1>
+      <p>املأ البيانات وبعدين اضغط Submit</p>
+    </div>
 
-  <label>اسمك</label>
-  <input type="text" id="name" placeholder="Ahmed Mohamed">
+    <div class="form-group">
+      <label>الاسم</label>
+      <input type="text" id="name" placeholder="Ahmed Mohamed">
+    </div>
 
-  <br><br>
+    <div class="form-group">
+      <label>رقم الجهاز</label>
+      <input type="text" id="pc" placeholder="64">
+    </div>
 
-  <label>الشيفت</label>
-  <select id="shift">
-    <option value="">-- اختار --</option>
-    <option value="Morning">Morning</option>
-    <option value="Night">Night</option>
-    <option value="Over Night">Over Night</option>
-  </select>
+    <div class="form-group">
+      <label>الـ Room</label>
+      <select id="room">
+        <option value="">-- اختار --</option>
+        <option value="102">102</option>
+        <option value="106">106</option>
+        <option value="4th Floor">4th Floor</option>
+      </select>
+    </div>
 
-  <br><br>
+    <div class="form-group">
+      <label>الشيفت</label>
+      <select id="shift">
+        <option value="">-- اختار --</option>
+        <option value="Morning">Morning</option>
+        <option value="Night">Night</option>
+        <option value="Over Night">Over Night</option>
+      </select>
+    </div>
 
-  <button onclick="submitForm()">إرسال</button>
+    <hr class="divider">
+
+    <div class="form-group">
+      <label>نوع التاسك</label>
+      <select id="type" onchange="updateQueues()">
+        <option value="">-- اختار --</option>
+        <option value="Lane Line">Lane Line</option>
+        <option value="Lidar">Lidar</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>الـ Queue</label>
+      <select id="queue">
+        <option value="">-- اختار النوع الأول --</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>الـ Stage</label>
+      <select id="stage">
+        <option value="">-- اختار --</option>
+        <option value="FP">FP</option>
+        <option value="QA">QA</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Task Link</label>
+      <input type="text" id="taskLink" placeholder="https://...">
+    </div>
+
+    <hr class="divider">
+
+    <div class="form-group">
+      <label>اسم الـ QC</label>
+      <select id="qc">
+        <option value="">-- اختار --</option>
+        <option value="E">E</option>
+        <option value="H">H</option>
+        <option value="F">F</option>
+        <option value="J">J</option>
+        <option value="M">M</option>
+      </select>
+    </div>
+
+    <button onclick="submitForm()">Submit ✓</button>
+
+    <div class="success" id="success">✅ تم الإرسال وتحفظ في الشيت!</div>
+    <div class="error" id="error">❌ في مشكلة — حاول تاني!</div>
+  </div>
 
   <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw8r_7UC88YTziJ5bhvtGdnfkuRSvI88lp_MQ7H6B9CVxead1il8WcbeC2AVIPNg3Tp/exec';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby011jwQIKIxDcGOdr-O49s8SjFSqSJ6DYAcBJrNGN76hEhcij5vtyJK5G819CvV7Fm/exec';
+
+    const queues = {
+      'Lane Line': [
+        'sc3_full_scene_highway_mapless_filtered_3d_lanes',
+        'sc3_full_scene_lane_lidar_parallel_labeling'
+      ],
+      'Lidar': [
+        'sc3_full_scene_highway_lanes_first_lidar_labeling',
+        'sc3_full_scene_highway_lidar_only_labeling'
+      ]
+    };
+
+    function updateQueues() {
+      const type = document.getElementById('type').value;
+      const queueSelect = document.getElementById('queue');
+      queueSelect.innerHTML = '<option value="">-- اختار --</option>';
+      if (type && queues[type]) {
+        queues[type].forEach(q => {
+          const option = document.createElement('option');
+          option.value = q;
+          option.text = q;
+          queueSelect.appendChild(option);
+        });
+      }
+    }
 
     function submitForm() {
       const name = document.getElementById('name').value;
+      const pc = document.getElementById('pc').value;
+      const room = document.getElementById('room').value;
       const shift = document.getElementById('shift').value;
+      const type = document.getElementById('type').value;
+      const queue = document.getElementById('queue').value;
+      const stage = document.getElementById('stage').value;
+      const taskLink = document.getElementById('taskLink').value;
+      const qc = document.getElementById('qc').value;
 
-      if (!name || !shift) {
+      if (!name || !pc || !room || !shift || !type || !queue || !stage || !taskLink || !qc) {
         alert('من فضلك املأ كل الحقول!');
+        return;
+      }
+
+      if (!taskLink.startsWith('https://')) {
+        alert('الـ Task Link لازم يبدأ بـ https://');
         return;
       }
 
       fetch(SCRIPT_URL, {
         method: 'POST',
-        body: JSON.stringify({ name, shift })
+        body: JSON.stringify({ name, pc, room, shift, type, queue, stage, taskLink, qc })
       })
       .then(() => {
-        alert('تم الإرسال وتحفظ في الشيت!');
+        document.getElementById('success').style.display = 'block';
+        document.getElementById('error').style.display = 'none';
       })
       .catch(() => {
-        alert('في مشكلة — حاول تاني!');
+        document.getElementById('error').style.display = 'block';
+        document.getElementById('success').style.display = 'none';
       });
     }
   </script>
